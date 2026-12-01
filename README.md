@@ -15,8 +15,5 @@ python -m unittest discover -s tests -v
 ```
 No API key is needed for the offline demo. Optional PDF parsing: pip install -r requirements.txt. See docs/TRACE.md for optional local LLM and code walkthrough.
 
-## Engineering goals
-Preserve page and exact evidence, normalize timing units, distinguish min/max, detect missing or contradictory fields, and export structured data for downstream code mapping. Never automatically treat a synthetic specification as a hardware configuration.
-
 ## Limitations
 The default extractor uses controlled text grammar, and vector retrieval uses hashed token vectors, not neural embeddings. Optional local LLM selects relevant evidence; deterministic validation remains authoritative. Complex tables, scanned PDFs, multiple modes, physical hardware validation and production security require additional work.

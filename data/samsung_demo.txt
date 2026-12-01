@@ -1,0 +1,12 @@
+=== PAGE 1 ===
+SYNTHETIC EDUCATIONAL FIXTURE — NOT A REAL SAMSUNG SPECIFICATION
+vendor = Samsung-demo
+model = SIM-A
+command.read = 0x00 0x30
+command.program = 0x80 0x10
+command.erase = 0x60 0xD0
+=== PAGE 2 ===
+AC timing, synthetic operating mode A
+timing.tCLS = min 12 ns; condition=demo-mode-A
+timing.tWP = min 15 ns; condition=demo-mode-A
+timing.tWH = min 10 ns; condition=demo-mode-A

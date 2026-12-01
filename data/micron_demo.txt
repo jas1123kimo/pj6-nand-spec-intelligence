@@ -1,0 +1,12 @@
+=== PAGE 1 ===
+SYNTHETIC EDUCATIONAL FIXTURE — NOT A REAL MICRON SPECIFICATION
+vendor = Micron-demo
+model = SIM-B
+command.read = 0x00 0x30
+command.program = 0x80 0x10
+command.erase = 0x60 0xD0
+=== PAGE 2 ===
+AC timing, synthetic operating mode B
+timing.tCLS = min 0.018 us; condition=demo-mode-B
+timing.tWP = min 20 ns; condition=demo-mode-B
+timing.tWH = min 12 ns; condition=demo-mode-B
