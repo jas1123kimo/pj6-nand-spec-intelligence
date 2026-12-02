@@ -13,7 +13,14 @@ python main.py search data/micron_demo.txt "tWP minimum timing"
 python main.py compare data/samsung_demo.txt data/micron_demo.txt
 python -m unittest discover -s tests -v
 ```
-No API key is needed for the offline demo. Optional PDF parsing: pip install -r requirements.txt. See docs/TRACE.md for optional local LLM and code walkthrough.
+No API key is needed for the offline demo. Optional PDF parsing: pip install -r requirements.txt. For OpenAI-assisted extraction, install the dependencies, set `OPENAI_API_KEY` in your environment, and select a model:
+
+```sh
+python -m pip install -r requirements.txt
+python main.py extract data/micron_demo.txt --model gpt-4.1-mini --out output/micron.json
+```
+
+The OpenAI Responses API receives the numbered document lines, page numbers and requested field names. It returns candidate line IDs. Python parses values from the original lines and checks for conflicts. See [the trace guide](docs/TRACE.md) for the full path.
 
 ## Limitations
-The default extractor uses controlled text grammar, and vector retrieval uses hashed token vectors, not neural embeddings. Optional local LLM selects relevant evidence; deterministic validation remains authoritative. Complex tables, scanned PDFs, multiple modes, physical hardware validation and production security require additional work.
+The default extractor uses controlled text grammar, and vector retrieval uses hashed token vectors, not neural embeddings. In OpenAI mode the model selects evidence and Python validates each field. Complex tables, scanned PDFs, multiple modes, physical hardware validation and production security require additional work.

@@ -13,7 +13,7 @@ nand_spec/retrieval.py: tokens() tokenizes words; vector() hashes tokens into 51
 nand_spec/extraction.py: extract() retrieves candidate evidence, then scans all lines to avoid missed contradictions. schema.py parse_value() checks command bytes, timing bounds, conditions and units. validate() rejects missing required fields. Each field has value and sources (page, quote).
 
 ## 5. Optional AI
-With a locally running Ollama server and installed model, run python main.py extract data/micron_demo.txt --model YOUR_LOCAL_MODEL. The LLM proposes source IDs; the deterministic parser still checks every source. This is a guarded candidate-selection demonstration, not general PDF understanding. No external API is used. Do not feed confidential documents to an unapproved model.
+Set `OPENAI_API_KEY` and install `requirements.txt`. Run `python main.py extract data/micron_demo.txt --model gpt-4.1-mini`. In `nand_spec/extraction.py`, `openai_candidates()` sends numbered lines, page numbers and field names to the OpenAI Responses API and requests a JSON array under `ids`. Python checks each ID, parses values from the source lines and scans the full document for contradictions.
 
 ## 6. Compare and export
 compare() returns changed fields and provenance; use --out to save structured JSON for PJ7. Conditions differ between fixture modes, so values are not necessarily directly comparable in real hardware.
@@ -26,4 +26,4 @@ python -m unittest discover -s tests -v. Trace missing fields, conflicting sourc
 - Why retain source pages? Auditability and review.
 - Why full scan after retrieval? Top-k may omit conflicting evidence.
 - What is the next step? Map validated metadata to firmware symbols (PJ7), compile/test, then physical validation.
-- What is mock versus real? Fixtures and default extraction are synthetic and deterministic. Optional local LLM selects evidence; general neural RAG and vendor PDF tables need further implementation.
+- What is mock versus real? Fixtures and default extraction are synthetic and deterministic. The optional OpenAI model selects evidence; general neural RAG and vendor PDF tables need further implementation.

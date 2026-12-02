@@ -8,7 +8,7 @@ from nand_spec.retrieval import search
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="action", required=True)
-    p = sub.add_parser("extract"); p.add_argument("path"); p.add_argument("--out"); p.add_argument("--model")
+    p = sub.add_parser("extract"); p.add_argument("path"); p.add_argument("--out"); p.add_argument("--model", help="OpenAI model for selecting source lines")
     p = sub.add_parser("search"); p.add_argument("path"); p.add_argument("query")
     p = sub.add_parser("compare"); p.add_argument("left"); p.add_argument("right")
     sub.add_parser("demo")
